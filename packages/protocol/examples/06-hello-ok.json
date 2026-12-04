@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "type": "HELLO_OK",
+  "msgId": "00000000-0000-4000-8000-000000000006",
+  "sentAt": 1764590000005,
+  "payload": {
+    "deviceNowMs": 1764590000000,
+    "status": {
+      "battery": 82,
+      "bufferCount": 3,
+      "bufferCapacity": 20,
+      "bufferFull": false,
+      "firmware": "0.4.1",
+      "deviceNowMs": 1764590000000,
+      "hapticsOn": true
+    }
+  }
+}

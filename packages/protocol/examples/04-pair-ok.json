@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "PAIR_OK",
+  "msgId": "00000000-0000-4000-8000-000000000004",
+  "sentAt": 1764590000003,
+  "payload": {
+    "bondKey": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+  }
+}

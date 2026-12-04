@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "CHALLENGE",
+  "msgId": "00000000-0000-4000-8000-000000000002",
+  "sentAt": 1764590000001,
+  "payload": {
+    "nonce": "oKGio6SlpqeoqaqrrK2urw=="
+  }
+}

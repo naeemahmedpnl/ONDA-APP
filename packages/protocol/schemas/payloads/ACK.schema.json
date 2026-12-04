@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/payloads/ACK.schema.json",
+  "title": "ACK payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "upToSeq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "upToSeq",
+    "epoch"
+  ]
+}

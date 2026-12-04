@@ -1,0 +1,252 @@
+/* v3 look, matching the mobile app and admin web (concept screenshots): cyan primary, soft
+   gradients and glows, frosted cards, wave backdrop. Layout is still §5.4. */
+:root {
+  --navy: #0b1a3c;
+  --primary: #169fd0;
+  --primary-ink: #0e84b0;
+  --button-top: #3fc8eb;
+  --button-bottom: #1597c5;
+  --primary-pressed: #0e84b0;
+  --primary-disabled: #a9dcef;
+  --sky: #2ec3ee;
+  --paper: #f5fafe;
+  --surface: #ffffff;
+  --mist: #e5f5fc;
+  --border: #e3eef6;
+  --divider: #eaf2f8;
+  --border-strong: #bce3f4;
+  --input-border: #d3e6f2;
+  --text-muted: #5e6b82;
+  --text-body: #3f5068;
+  --chevron: #8a99ae;
+  --track: #e9f1f7;
+  --success: #136b47;
+  --success-bg: #e4f4ec;
+  --success-dot: #22b86a;
+  --warning: #8a4b08;
+  --warning-bg: #fcf1de;
+  --warning-dot: #c77a12;
+  --worse: #a4421a;
+  --log-bg: #0f1b2d;
+  --night-top: #061e41;
+  --night-bottom: #0a2a57;
+  --log-time: #8c9bb3;
+  --log-out: #8fb0f5;
+  --log-in: #dce5fb;
+  --log-ok: #7fd1a8;
+  --log-warn: #f2c46b;
+  --log-info: #a9b8cf;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(900px 600px at 0% 20%, rgba(169, 221, 245, 0.18), transparent 70%),
+    radial-gradient(800px 600px at 100% 60%, rgba(169, 221, 245, 0.14), transparent 70%),
+    linear-gradient(180deg, #f5fafe, #e8f4fb);
+}
+body { font-family: var(--font); color: var(--navy); -webkit-font-smoothing: antialiased; }
+button, select, input { font-family: inherit; }
+h1, h2, p { margin: 0; }
+
+/* Fixed 1200 × 760 frame (§5.4). */
+.frame {
+  width: 1200px;
+  height: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow: hidden;
+  /* Soft waves along the bottom, as on the app's light screens. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 360 10 660 100 1200 30 L1200 160 L0 160Z' fill='%23d6eefa' fill-opacity='.55'/%3E%3Cpath d='M0 100 C 420 135 720 50 1200 90 L1200 160 L0 160Z' fill='%23c4e6f7' fill-opacity='.45'/%3E%3C/svg%3E") bottom / 100% 160px no-repeat;
+}
+
+/* ---------------------------------------------------------------- header */
+.header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-shrink: 0; }
+.brand-row { display: flex; align-items: center; gap: 18px; }
+.brand-row img { width: 150px; height: auto; display: block; }
+.brand-divider { width: 1px; height: 44px; background: var(--border-strong); }
+.title-row { display: flex; align-items: center; gap: 10px; }
+.header h1 { font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.5px; }
+.subtitle { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 16px rgba(22, 120, 180, 0.08);
+  font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap;
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pill-success { color: var(--success); background: var(--success-bg); }
+.pill-success .dot { background: var(--success-dot); box-shadow: 0 0 0 3px rgba(34, 184, 106, 0.2); }
+.pill-warning { color: var(--warning); background: var(--warning-bg); }
+.pill-warning .dot { background: var(--warning-dot); }
+.pill-neutral { color: var(--text-body); background: var(--track); }
+.pill-neutral .dot { background: var(--chevron); }
+
+.chip {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap;
+}
+.chip-info { color: var(--primary-ink); background: var(--mist); }
+.chip-warning { color: var(--warning); background: var(--warning-bg); }
+.chip-neutral { color: var(--text-body); background: var(--track); }
+.chip-success { color: var(--success); background: var(--success-bg); }
+.chip-inline { margin-left: 8px; vertical-align: 1px; }
+
+/* ---------------------------------------------------------------- layout */
+.main { display: flex; gap: 24px; flex: 1; min-height: 0; }
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(22, 120, 180, 0.08);
+}
+.left { width: 380px; flex-shrink: 0; padding: 20px 24px; display: flex; flex-direction: column; }
+.right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------------------------------------------------------------- cue ring */
+/* The glowing ONDA+ ring from the app (CSS version of GlowRingPainter); on CUE a cyan
+   halo pulses out for 1.6 s (§5.4). */
+.cue-area { height: 150px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cue-ring { position: relative; width: 120px; height: 120px; }
+.cue-pulse, .cue-core { position: absolute; inset: 0; border-radius: 50%; }
+.cue-pulse {
+  border: 3px solid var(--sky);
+  box-shadow: 0 0 18px rgba(72, 210, 248, 0.7), inset 0 0 18px rgba(72, 210, 248, 0.5);
+  animation: cue 1.6s ease-out 1 forwards;
+}
+.cue-core {
+  background: radial-gradient(circle closest-side,
+    #1c93da 0 50%, #1272b9 60%, #1c9fdc 64%, #39c6f0 69%, #8fe6fb 76%, #ffffff 84%,
+    #f4fdff 91%, #5cdaf8 97%, transparent 100%);
+  box-shadow: 0 0 34px rgba(72, 210, 248, 0.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+}
+.cue-title { font-size: 13px; font-weight: 700; color: #fff; }
+.cue-sub { font-size: 11.5px; color: #ddf3fc; }
+@keyframes cue {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn-primary {
+  height: 56px; flex-shrink: 0; margin: 10px 0 6px;
+  border: none; border-radius: 999px;
+  background: linear-gradient(180deg, var(--button-top), var(--button-bottom)); color: #fff;
+  box-shadow: 0 8px 20px rgba(31, 166, 216, 0.35);
+  font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.btn-primary:hover:not(:disabled), .btn-primary:active:not(:disabled) { filter: brightness(0.95); }
+.btn-primary:disabled { background: var(--primary-disabled); box-shadow: none; cursor: not-allowed; }
+
+.btn-secondary, .btn-small {
+  border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.85); color: var(--primary-ink);
+  font-weight: 700; cursor: pointer;
+}
+.btn-secondary { height: 40px; border-radius: 999px; font-size: 14px; padding: 0 12px; }
+.btn-small { height: 36px; border-radius: 999px; font-size: 14px; padding: 0 14px; }
+.btn-secondary:hover:not(:disabled), .btn-small:hover:not(:disabled) { background: var(--mist); }
+.btn-secondary:disabled, .btn-small:disabled { color: var(--chevron); cursor: not-allowed; }
+.btn-secondary.armed { background: var(--warning-bg); border-color: var(--warning-dot); color: var(--warning); }
+.btn-destructive { color: var(--worse); }
+
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- rows */
+.rows { display: flex; flex-direction: column; flex-shrink: 0; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 52px; border-bottom: 1px solid var(--divider);
+}
+.row-last { border-bottom: none; }
+.row-label { font-size: 15px; font-weight: 600; color: var(--navy); }
+
+.switch {
+  position: relative; width: 51px; height: 31px; padding: 0; flex-shrink: 0;
+  border: none; border-radius: 999px; background: var(--border-strong); cursor: pointer;
+  transition: background-color 0.15s;
+}
+.switch.on { background: #2ec0ec; }
+.switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.switch .knob {
+  position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; transition: transform 0.15s; box-shadow: 0 2px 6px rgba(11, 26, 60, 0.18);
+}
+.switch.on .knob { transform: translateX(20px); }
+
+.battery { display: flex; align-items: center; gap: 10px; }
+.battery input { width: 150px; accent-color: var(--primary); }
+.battery-value { width: 40px; text-align: right; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.select {
+  height: 36px; padding: 0 12px; border: 1px solid var(--input-border); border-radius: 999px;
+  background: var(--surface); font-size: 14px; font-weight: 600; color: var(--navy);
+}
+
+.scenarios { margin-top: 14px; }
+.group-label { font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+.scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* ---------------------------------------------------------------- event buffer */
+.buffer { height: 340px; flex-shrink: 0; padding: 18px 24px 16px; display: flex; flex-direction: column; }
+.buffer h2, .log h2 { font-size: 17px; line-height: 24px; font-weight: 700; margin-bottom: 8px; }
+.table-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  position: sticky; top: 0; background: #fff;
+  padding: 8px 0; text-align: left; font-size: 12px; font-weight: 600; color: var(--text-muted);
+}
+.col-seq { width: 64px; }
+.col-status { width: 180px; }
+tbody tr { height: 42px; border-top: 1px solid var(--divider); }
+tbody td { color: var(--navy); }
+.mono { font-family: var(--mono); font-size: 13px; }
+.tabular { font-variant-numeric: tabular-nums; }
+tr.acked { animation: fade-out 2s ease-in forwards; }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.empty { padding: 14px 0; font-size: 13px; color: var(--text-muted); }
+
+.progress-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-shrink: 0; }
+.progress { flex: 1; height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #3fc8eb, #1597c5); transition: width 0.3s; }
+.progress-label { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- messages log */
+.log {
+  flex: 1; min-height: 0; padding: 18px 24px; border-radius: 20px;
+  background:
+    radial-gradient(420px 200px at 85% 0%, rgba(56, 182, 240, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--night-top), var(--night-bottom));
+  box-shadow: 0 12px 30px rgba(6, 30, 65, 0.25);
+  display: flex; flex-direction: column;
+}
+.log h2 { color: #fff; }
+.log-lines {
+  flex: 1; min-height: 0; overflow-y: auto;
+  font-family: var(--mono); font-size: 13px; line-height: 22px; color: var(--log-in);
+}
+.log-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-time { color: var(--log-time); }
+.log-out { color: var(--log-out); }
+.log-in { color: var(--log-in); }
+.log-ok { color: var(--log-ok); }
+.log-warn { color: var(--log-warn); }
+.log-info { color: var(--log-info); }
+.log-lines::-webkit-scrollbar { width: 8px; }
+.log-lines::-webkit-scrollbar-thumb { background: #1e4380; border-radius: 4px; }
+
+/* All motion off when the user asks for reduced motion (§9.3). The "Cue given · seq N" text
+   and the status chips still change, so nothing relies on motion alone. */
+@media (prefers-reduced-motion: reduce) {
+  .cue-pulse, tr.acked { animation: none; }
+  .cue-pulse { display: none; }
+  .switch, .switch .knob, .progress-fill { transition: none; }
+}

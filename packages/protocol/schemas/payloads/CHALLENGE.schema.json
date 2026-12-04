@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/payloads/CHALLENGE.schema.json",
+  "title": "CHALLENGE payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    }
+  },
+  "required": [
+    "nonce"
+  ]
+}

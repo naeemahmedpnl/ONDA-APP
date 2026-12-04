@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/payloads/ACK_OK.schema.json",
+  "title": "ACK_OK payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "freed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "freed"
+  ]
+}

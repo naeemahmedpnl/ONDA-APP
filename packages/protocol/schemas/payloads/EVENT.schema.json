@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/payloads/EVENT.schema.json",
+  "title": "EVENT payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "deviceTimeMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kind": {
+      "const": "change_detected"
+    }
+  },
+  "required": [
+    "eventId",
+    "epoch",
+    "seq",
+    "deviceTimeMs",
+    "kind"
+  ]
+}

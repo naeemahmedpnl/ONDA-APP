@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/message.schema.json",
+  "title": "Message (envelope + typed payload)",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "ADVERT"
+        },
+        "payload": {
+          "$ref": "payloads/ADVERT.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "CHALLENGE"
+        },
+        "payload": {
+          "$ref": "payloads/CHALLENGE.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "PAIR_REQUEST"
+        },
+        "payload": {
+          "$ref": "payloads/PAIR_REQUEST.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "PAIR_OK"
+        },
+        "payload": {
+          "$ref": "payloads/PAIR_OK.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "HELLO"
+        },
+        "payload": {
+          "$ref": "payloads/HELLO.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "HELLO_OK"
+        },
+        "payload": {
+          "$ref": "payloads/HELLO_OK.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "TIME_SET"
+        },
+        "payload": {
+          "$ref": "payloads/TIME_SET.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "REQ_SINCE"
+        },
+        "payload": {
+          "$ref": "payloads/REQ_SINCE.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "EVENT"
+        },
+        "payload": {
+          "$ref": "payloads/EVENT.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "SYNC_DONE"
+        },
+        "payload": {
+          "$ref": "payloads/SYNC_DONE.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "ACK"
+        },
+        "payload": {
+          "$ref": "payloads/ACK.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "ACK_OK"
+        },
+        "payload": {
+          "$ref": "payloads/ACK_OK.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "STATUS"
+        },
+        "payload": {
+          "$ref": "payloads/STATUS.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "STATUS_REQ"
+        },
+        "payload": {
+          "$ref": "payloads/STATUS_REQ.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "PING"
+        },
+        "payload": {
+          "$ref": "payloads/PING.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "PONG"
+        },
+        "payload": {
+          "$ref": "payloads/PONG.schema.json"
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "ERROR"
+        },
+        "payload": {
+          "$ref": "payloads/ERROR.schema.json"
+        }
+      }
+    }
+  ]
+}

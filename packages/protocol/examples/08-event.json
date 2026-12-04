@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "EVENT",
+  "msgId": "00000000-0000-4000-8000-000000000008",
+  "sentAt": 1764590000007,
+  "payload": {
+    "eventId": "2b1f4c3e-8a7d-4e21-9c55-0d6f1a2b3c4d",
+    "epoch": 1,
+    "seq": 1,
+    "deviceTimeMs": 1764589990000,
+    "kind": "change_detected"
+  }
+}

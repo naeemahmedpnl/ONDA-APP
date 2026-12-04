@@ -1,0 +1,41 @@
+{
+  "name": "@onda/virtual-wearable",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ONDA+ wearable (virtual) VW-01: link server on :8787 and control panel on :5174. Demo only, not a real device.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,panel -c blue,magenta \"npm:dev:server\" \"npm:dev:panel\"",
+    "dev:server": "tsx watch src/main.ts",
+    "dev:panel": "vite --config web/vite.config.ts",
+    "start": "tsx src/main.ts",
+    "build:panel": "vite build --config web/vite.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "walkthrough": "tsx scripts/walkthrough.ts"
+  },
+  "dependencies": {
+    "@onda/protocol": "file:../../packages/protocol",
+    "ajv": "^8.20.0",
+    "express": "^4.22.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^9.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}

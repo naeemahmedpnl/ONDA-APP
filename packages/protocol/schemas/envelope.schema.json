@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/envelope.schema.json",
+  "title": "Envelope (any message)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "ADVERT",
+        "CHALLENGE",
+        "PAIR_REQUEST",
+        "PAIR_OK",
+        "HELLO",
+        "HELLO_OK",
+        "TIME_SET",
+        "REQ_SINCE",
+        "EVENT",
+        "SYNC_DONE",
+        "ACK",
+        "ACK_OK",
+        "STATUS",
+        "STATUS_REQ",
+        "PING",
+        "PONG",
+        "ERROR"
+      ]
+    },
+    "msgId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "sentAt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "v",
+    "type",
+    "msgId",
+    "sentAt",
+    "payload"
+  ]
+}

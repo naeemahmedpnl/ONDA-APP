@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "HELLO",
+  "msgId": "00000000-0000-4000-8000-000000000005",
+  "sentAt": 1764590000004,
+  "payload": {
+    "participantId": "P-7F3A9C",
+    "proof": "sUiXJ7JgKg4EfLI3WApMeVqvkCPFvGsLhlx/oX4KI2c="
+  }
+}

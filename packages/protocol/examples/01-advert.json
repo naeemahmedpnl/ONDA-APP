@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "ADVERT",
+  "msgId": "00000000-0000-4000-8000-000000000001",
+  "sentAt": 1764590000000,
+  "payload": {
+    "deviceId": "VW-01",
+    "name": "ONDA+ wearable (virtual)",
+    "firmware": "0.4.1",
+    "protocolVersion": 1,
+    "battery": 82,
+    "bonded": false,
+    "epoch": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "PAIR_REQUEST",
+  "msgId": "00000000-0000-4000-8000-000000000003",
+  "sentAt": 1764590000002,
+  "payload": {
+    "participantId": "P-7F3A9C"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://onda.example/protocol/v1/payloads/PAIR_REQUEST.schema.json",
+  "title": "PAIR_REQUEST payload",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "participantId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "participantId"
+  ]
+}

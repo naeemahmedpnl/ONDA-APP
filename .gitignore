@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+apps/virtual-wearable/data/
+apps/mobile/build/
+apps/mobile/.dart_tool/
+# Flutter / native build outputs
+apps/mobile/android/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/ios/Pods/
+apps/mobile/ios/Flutter/Generated.xcconfig
+apps/mobile/ios/Flutter/ephemeral/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
