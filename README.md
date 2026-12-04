@@ -12,6 +12,8 @@ The backend (NestJS + PostgreSQL) and admin web live in a separate repository.
 
 `CLAUDE.md` is the build spec. `docs/OPEN_QUESTIONS.md` lists every decision the spec left open.
 
+`docs/TEST_GUIDE.md` explains how the panel connects to the app, which messages stand in for Bluetooth, and how to test each demo step.
+
 ## Run
 
 Node 20+, Flutter 3.x with Xcode.
